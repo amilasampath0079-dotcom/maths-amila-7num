@@ -1,0 +1,733 @@
+```html
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 ශ්‍රේණිය ගණිතය - පූර්ණ සංඛ්‍යා මත ගණිත කර්ම | හොඳම ගණිතය පන්තිය - අමිල සම්පත්</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background: radial-gradient(circle at top center, #3b0764 0%, #1e1b4b 45%, #0f172a 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* Subtle warm wood-grain & royal gold hero accent */
+        .hero-wood-gold {
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(180, 120, 40, 0.08) 0px,
+                    rgba(180, 120, 40, 0.08) 2px,
+                    transparent 2px,
+                    transparent 10px
+                ),
+                linear-gradient(135deg, #2e1065 0%, #1e1b4b 50%, #451a03 100%);
+            border: 2px solid #f59e0b;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+        }
+
+        /* Royal Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #fde047 75%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Gentle Pulse for Teacher Avatar */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+        }
+        .teacher-pulse {
+            animation: softPulse 2.4s infinite ease-in-out;
+        }
+
+        /* Smooth Slide-Up Animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Royal Golden Certificate */
+        .certificate-outer {
+            background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 50%, #fde68a 100%);
+            border: 12px solid transparent;
+            border-image: linear-gradient(135deg, #92400e, #facc15, #b45309, #fef08a, #78350f) 1;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6), inset 0 0 0 4px #b45309;
+        }
+
+        .certificate-inner {
+            border: 2px dashed #b45309;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        /* Authentic Red Wax Seal */
+        .red-seal {
+            background: radial-gradient(circle at 30% 30%, #f43f5e, #be123c 55%, #881337 100%);
+            box-shadow: 0 8px 18px rgba(136, 19, 55, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.4);
+            border: 3px dashed #fecdd3;
+        }
+
+        /* Option Button Hover */
+        .mcq-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mcq-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.22);
+        }
+
+        /* Print styles for certificate only */
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #results-screen {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .certificate-outer {
+                box-shadow: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center">
+
+    <div class="w-full max-w-4xl mx-auto space-y-5">
+
+        <!-- 1. Prominent Hero Banner & Permanent Teacher Banner Showcase -->
+        <header class="no-print hero-wood-gold rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-center sm:text-left">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-bold tracking-wide mb-2">
+                        👑 හොඳම ගණිතය පන්තිය • අමිල සම්පත්
+                    </span>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold gold-text leading-snug">
+                        7 ශ්‍රේණිය ගණිතය - පූර්ණ සංඛ්‍යා මත ගණිත කර්ම
+                    </h1>
+                    <p class="text-amber-100/90 text-xs sm:text-sm mt-1">
+                        BODMAS (+, -, ×, ÷) • ප්‍රශ්න 20 • මුළු ලකුණු 100
+                    </p>
+                </div>
+
+                <!-- Sound Toggle Button -->
+                <button
+                    id="sound-toggle"
+                    type="button"
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-amber-300/50 text-amber-100 font-bold text-xs sm:text-sm transition cursor-pointer shrink-0"
+                    title="ශබ්දය On / Off"
+                >
+                    <span id="sound-icon" class="text-lg">🔊</span>
+                    <span id="sound-label">ශබ්දය ON</span>
+                </button>
+            </div>
+
+            <!-- Large Permanent Teacher Banner Showcase Frame -->
+            <div class="relative rounded-2xl overflow-hidden border-2 border-amber-400/80 bg-gradient-to-br from-amber-100 via-yellow-50 to-amber-200 shadow-inner">
+                <div id="banner-image-container" class="w-full min-h-[170px] sm:min-h-[220px] max-h-[300px] flex items-center justify-center overflow-hidden">
+                    <!-- Attractive default SVG crest/placeholder -->
+                    <svg class="w-full h-full max-h-[220px] p-4" viewBox="0 0 800 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="crestBg" x1="0" y1="0" x2="800" y2="220" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f59e0b" stop-opacity="0.22"/>
+                                <stop offset="0.5" stop-color="#fef3c7" stop-opacity="0.65"/>
+                                <stop offset="1" stop-color="#92400e" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="220" rx="16" fill="url(#crestBg)"/>
+                        <circle cx="150" cy="110" r="68" fill="#1e1b4b" stroke="#d97706" stroke-width="5"/>
+                        <circle cx="150" cy="96" r="22" fill="#fcd34d"/>
+                        <path d="M114 148C114 128.118 130.118 112 150 112C169.882 112 186 128.118 186 148" fill="#fcd34d"/>
+                        <circle cx="650" cy="110" r="62" fill="#fef3c7" stroke="#b45309" stroke-width="4" stroke-dasharray="8 6"/>
+                        <text x="650" y="102" text-anchor="middle" fill="#78350f" font-size="18" font-weight="800" font-family="Noto Sans Sinhala, sans-serif">★ මුද්‍රාව ★</text>
+                        <text x="650" y="130" text-anchor="middle" fill="#991b1b" font-size="19" font-weight="800" font-family="Noto Sans Sinhala, sans-serif">MATHS</text>
+                        <text x="405" y="92" text-anchor="middle" fill="#451a03" font-size="34" font-weight="800" font-family="Noto Sans Sinhala, sans-serif">හොඳම ගණිතය පන්තිය</text>
+                        <line x1="255" y1="114" x2="555" y2="114" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+                        <text x="405" y="152" text-anchor="middle" fill="#1e1b4b" font-size="26" font-weight="800" font-family="Noto Sans Sinhala, sans-serif">අමිල සම්පත්</text>
+                        <text x="405" y="182" text-anchor="middle" fill="#78350f" font-size="16" font-weight="600" font-family="Noto Sans Sinhala, sans-serif">071-8381690</text>
+                    </svg>
+                </div>
+
+                <!-- Upload & Save Permanently Overlay Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-indigo-950/90 border-t border-amber-400/50 text-xs">
+                    <span class="text-amber-200 font-semibold">
+                        අමිල සම්පත් - හොඳම ගණිතය පන්තිය (බැනර් ඡායාරූපය)
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold transition">
+                            <span>🖼️</span> පින්තූරය තෝරන්න / ස්ථිරව සුරකින්න
+                            <input type="file" id="banner-upload" accept="image/*" class="hidden">
+                        </label>
+                        <button
+                            id="reset-banner-btn"
+                            type="button"
+                            class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white font-bold transition cursor-pointer"
+                            title="පෙරනිමි රූපයට මාරු කරන්න"
+                        >
+                            ඉවත් කරන්න
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Custom Toast Notification -->
+        <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-amber-400 text-indigo-950 font-extrabold text-sm shadow-2xl border-2 border-white"></div>
+
+        <!-- 2. Student Registration & Start Screen -->
+        <section id="start-screen" class="animate-slide-up bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-amber-300/70 text-center space-y-6">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 text-amber-300 flex items-center justify-center text-3xl shadow-lg">
+                🧮
+            </div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo-950">ආයුබෝවන්! සූදානම්ද?</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    පූර්ණ සංඛ්‍යා මත ගණිත කර්ම (+, -, ×, ÷) නිවැරදිව විසඳා රන්වන් සහතික පත්‍රය දිනාගන්න!
+                </p>
+            </div>
+
+            <!-- Rules Card -->
+            <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-5 text-left max-w-lg mx-auto space-y-2.5 text-sm sm:text-base text-indigo-950">
+                <h3 class="font-extrabold text-amber-900 flex items-center gap-2">
+                    <span>📌</span> ප්‍රශ්න පත්‍රයේ නීති රීති:
+                </h3>
+                <ul class="list-disc list-inside space-y-1.5 font-medium">
+                    <li>මුළු ප්‍රශ්න ගණන: <strong>20</strong></li>
+                    <li>එක් නිවැරදි පිළිතුරකට ලකුණු: <strong>5</strong> (මුළු ලකුණු = <strong>100</strong>)</li>
+                    <li><strong class="text-rose-600">BODMAS නීතිය:</strong> පළමුව <strong>÷ (බෙදීම)</strong> සහ <strong>× (ගුණ කිරීම)</strong> සිදු කරන්න. ඉන්පසු <strong>+</strong> සහ <strong>-</strong> සිදු කරන්න.</li>
+                    <li>වැරදි පිළිතුරක් දුන්නොත්, <strong>අමිල සම්පත්</strong> ගුරුතුමා ඔබට නිවැරදි පියවර සජීවීව පැහැදිලි කර දෙනු ඇත!</li>
+                </ul>
+            </div>
+
+            <!-- Name Input & Start Button -->
+            <div class="max-w-md mx-auto space-y-4">
+                <div class="text-left">
+                    <label for="student-name" class="block text-sm font-bold text-indigo-900 mb-1.5">
+                        ශිෂ්‍යයාගේ නම ඇතුළත් කරන්න:
+                    </label>
+                    <input
+                        type="text"
+                        id="student-name"
+                        placeholder="උදා: කසුන් පෙරේරා"
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-indigo-300 focus:border-amber-500 focus:outline-none text-indigo-950 font-semibold text-base bg-indigo-50/50 transition"
+                    >
+                    <p id="name-error" class="hidden text-rose-600 text-xs font-bold mt-1.5">
+                        කරුණාකර ආරම්භ කිරීමට පෙර ඔබේ නම ඇතුළත් කරන්න!
+                    </p>
+                </div>
+
+                <button
+                    id="start-btn"
+                    type="button"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-700 via-purple-700 to-indigo-800 hover:from-indigo-600 hover:to-purple-600 text-amber-200 font-extrabold text-lg shadow-xl border-2 border-amber-400/60 transform active:scale-[0.98] transition cursor-pointer"
+                >
+                    ප්‍රශ්න පත්‍රය ආරම්භ කරන්න 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. Quiz Screen -->
+        <section id="quiz-screen" class="hidden space-y-5">
+            <!-- Progress & Live Score Bar -->
+            <div class="bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border-2 border-amber-300/70 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold">
+                    <span class="text-indigo-950">ශිෂ්‍යයා: <span id="quiz-student-name" class="text-purple-700"></span></span>
+                    <span class="text-indigo-900">ප්‍රශ්නය: <span id="q-counter" class="text-purple-700">1 / 20</span></span>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-400">
+                        ලකුණු: <span id="live-score">0</span> / 100
+                    </span>
+                </div>
+                <div class="w-full h-3 bg-indigo-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-purple-600 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="animate-slide-up bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-indigo-200 space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs">
+                        BODMAS නීතිය භාවිතයෙන් විසඳන්න (ලකුණු 5)
+                    </span>
+                    <div class="py-5 px-4 rounded-2xl bg-gradient-to-r from-indigo-950 via-purple-900 to-indigo-950 border-2 border-amber-400 shadow-inner">
+                        <h2 id="question-expr" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-amber-300 tracking-wide">
+                            30 - 5 × 2 + 8
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- MCQ Options Grid -->
+                <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <!-- Dynamic buttons inserted by JS -->
+                </div>
+
+                <!-- Animated Teacher Explanation Box (Appears on Wrong Answer) -->
+                <div id="wrong-feedback-box" class="hidden animate-slide-up rounded-2xl bg-rose-50 border-2 border-rose-400 p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                    <div class="teacher-pulse w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-rose-500 to-amber-400 shrink-0">
+                        <div class="teacher-avatar-slot w-full h-full rounded-full overflow-hidden bg-indigo-950 flex items-center justify-center">
+                            <svg class="w-full h-full text-amber-300 p-1.5" viewBox="0 0 100 100" fill="none">
+                                <circle cx="50" cy="36" r="18" fill="currentColor"/>
+                                <path d="M20 84C20 67.4315 33.4315 54 50 54C66.5685 54 80 67.4315 80 84" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-left space-y-1.5 flex-1">
+                        <p class="font-extrabold text-rose-700 text-sm sm:text-base">
+                            අමිල සම්පත් ගුරුතුමාගේ පැහැදිලි කිරීම:
+                        </p>
+                        <p id="explanation-steps" class="text-indigo-950 font-bold text-sm sm:text-base bg-white px-3.5 py-2.5 rounded-xl border border-rose-200 leading-relaxed"></p>
+                        <p class="text-xs sm:text-sm font-bold text-emerald-700">
+                            නිවැරදි පිළිතුර: <span id="explanation-correct" class="text-base font-extrabold"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Correct Feedback Banner -->
+                <div id="correct-feedback-box" class="hidden animate-slide-up rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-4 text-center">
+                    <p class="text-emerald-700 font-extrabold text-lg">🎉 විශිෂ්ටයි! නිවැරදි පිළිතුරක්! (+ලකුණු 5)</p>
+                </div>
+
+                <!-- Next Question Button -->
+                <button
+                    id="next-btn"
+                    type="button"
+                    class="hidden w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-lg shadow-lg transition cursor-pointer"
+                >
+                    ඊළඟ ප්‍රශ්නය ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Results & Royal Golden Certificate Screen -->
+        <section id="results-screen" class="hidden animate-slide-up space-y-6">
+
+            <!-- Certificate -->
+            <div class="certificate-outer rounded-xl p-3 sm:p-5 mx-auto">
+                <div class="certificate-inner p-6 sm:p-10 text-center space-y-5">
+
+                    <div class="space-y-1">
+                        <div class="text-4xl sm:text-5xl">👑</div>
+                        <p class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-amber-900">
+                            හොඳම ගණිතය පන්තිය • රන්වන් සහතික පත්‍රය
+                        </p>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-amber-950" style="font-family: 'Playfair Display', 'Noto Sans Sinhala', serif;">
+                            Certificate of Excellence
+                        </h2>
+                        <div class="w-36 h-1 mx-auto bg-gradient-to-r from-transparent via-amber-700 to-transparent rounded-full mt-2"></div>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <p class="text-sm sm:text-base text-slate-800 font-semibold">මෙම සහතික පත්‍රය ආඩම්බරයෙන් පිරිනමනු ලබන්නේ,</p>
+                        <h3 id="cert-name" class="text-3xl sm:text-4xl font-extrabold text-indigo-950 border-b-2 border-amber-700 inline-block px-6 pb-1">
+                            ශිෂ්‍යයාගේ නම
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 max-w-xl mx-auto pt-2 leading-relaxed">
+                            <strong class="text-amber-900">7 ශ්‍රේණිය ගණිතය - පූර්ණ සංඛ්‍යා මත ගණිත කර්ම (BODMAS)</strong> Online ඇගයීම් ප්‍රශ්න පත්‍රය සාර්ථකව නිම කර ලබාගත් විශිෂ්ට ප්‍රතිඵලය වෙනුවෙනි.
+                        </p>
+                    </div>
+
+                    <!-- Score, Percentage & BOLD RED Grade Badge -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 py-3">
+                        <div class="bg-white/95 border-2 border-amber-600 rounded-2xl px-5 py-3 shadow-sm min-w-[115px]">
+                            <span class="block text-xs font-bold text-slate-600">මුළු ලකුණු</span>
+                            <span id="cert-score" class="block text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-0.5">0 / 100</span>
+                        </div>
+                        <div class="bg-white/95 border-2 border-amber-600 rounded-2xl px-5 py-3 shadow-sm min-w-[115px]">
+                            <span class="block text-xs font-bold text-slate-600">ප්‍රතිශතය</span>
+                            <span id="cert-pct" class="block text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-0.5">0%</span>
+                        </div>
+                        <div class="bg-white border-4 border-rose-600 rounded-2xl px-6 py-2 shadow-md min-w-[115px]">
+                            <span class="block text-xs font-extrabold text-rose-700">සාමාර්ථය</span>
+                            <span id="cert-grade" class="block text-4xl sm:text-5xl font-black text-rose-600 leading-none mt-1">A</span>
+                        </div>
+                    </div>
+
+                    <!-- Footer: Date & Authentic Red Wax Seal -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-5 border-t border-amber-800/30">
+                        <div class="text-center sm:text-left">
+                            <p class="text-xs font-bold text-slate-700">දිනය:</p>
+                            <p id="cert-date" class="text-sm font-extrabold text-indigo-950"></p>
+                        </div>
+
+                        <!-- Red Circular Wax Seal -->
+                        <div class="red-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-white transform -rotate-12 select-none">
+                            <span class="text-[9px] tracking-widest text-rose-100 font-bold">★ මුද්‍රාව ★</span>
+                            <span class="text-sm sm:text-base font-extrabold leading-tight text-center">අමිල<br>සම්පත්</span>
+                            <span class="text-[9px] text-rose-200 font-semibold mt-0.5">MATHS</span>
+                        </div>
+
+                        <div class="text-center sm:text-right">
+                            <p class="text-sm font-extrabold text-amber-950">අමිල සම්පත්</p>
+                            <p class="text-xs font-bold text-slate-700">හොඳම ගණිතය පන්තිය • 071-8381690</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print bg-white/10 backdrop-blur-md border border-amber-300/50 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+                <h3 class="text-center text-amber-200 font-extrabold text-base sm:text-lg">
+                    ඔබේ ප්‍රතිඵල ගුරුතුමාට යොමු කරන්න
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                        id="whatsapp-btn"
+                        type="button"
+                        class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg transition cursor-pointer"
+                    >
+                        <span>📲</span> ප්‍රතිඵල 0718381690 වෙත WhatsApp කරන්න
+                    </button>
+                    <button
+                        id="copy-btn"
+                        type="button"
+                        class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-sm sm:text-base border border-indigo-400 transition cursor-pointer"
+                    >
+                        <span>📋</span> පණිවිඩය පිටපත් කරන්න
+                    </button>
+                    <button
+                        id="print-btn"
+                        type="button"
+                        class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-sm sm:text-base transition cursor-pointer"
+                    >
+                        <span>🖨️</span> සහතිකය Print / PDF ලෙස සුරකින්න
+                    </button>
+                    <button
+                        id="retry-btn"
+                        type="button"
+                        class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base border border-white/30 transition cursor-pointer"
+                    >
+                        <span>🔄</span> නැවත උත්සාහ කරන්න
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const STORAGE_KEY = "amila_sampath_banner_img";
+
+        // Exact 20 BODMAS Questions
+        const questions = [
+            { expr: "30 - 5 × 2 + 8", answer: 28, options: [28, 58, 22, 12], steps: "පළමුව ගුණ කිරීම: 5 × 2 = 10. ඉන්පසු: 30 - 10 + 8 = 20 + 8 = 28" },
+            { expr: "12 + 8 ÷ 2 × 3", answer: 24, options: [24, 30, 16, 13], steps: "පළමුව බෙදීම: 8 ÷ 2 = 4. ඉන්පසු ගුණ කිරීම: 4 × 3 = 12. අවසානයේ: 12 + 12 = 24" },
+            { expr: "20 - 4 × 3 + 6", answer: 14, options: [14, 54, 2, 26], steps: "පළමුව ගුණ කිරීම: 4 × 3 = 12. ඉන්පසු: 20 - 12 + 6 = 8 + 6 = 14" },
+            { expr: "15 + 6 × 2 - 7", answer: 20, options: [20, 35, 22, 14], steps: "පළමුව ගුණ කිරීම: 6 × 2 = 12. ඉන්පසු: 15 + 12 - 7 = 27 - 7 = 20" },
+            { expr: "40 ÷ 5 + 3 × 4", answer: 20, options: [20, 44, 15, 24], steps: "පළමුව බෙදීම සහ ගුණ කිරීම: 40 ÷ 5 = 8 , 3 × 4 = 12. ඉන්පසු: 8 + 12 = 20" },
+            { expr: "25 - 10 ÷ 2 + 4", answer: 24, options: [24, 11, 16, 20], steps: "පළමුව බෙදීම: 10 ÷ 2 = 5. ඉන්පසු: 25 - 5 + 4 = 20 + 4 = 24" },
+            { expr: "8 × 3 - 12 ÷ 4", answer: 21, options: [21, 3, 27, 18], steps: "පළමුව ගුණ කිරීම සහ බෙදීම: 8 × 3 = 24 , 12 ÷ 4 = 3. ඉන්පසු: 24 - 3 = 21" },
+            { expr: "18 ÷ 3 × 2 + 5", answer: 17, options: [17, 8, 21, 15], steps: "වමේ සිට දකුණට: 18 ÷ 3 = 6 , 6 × 2 = 12. ඉන්පසු: 12 + 5 = 17" },
+            { expr: "50 - 6 × 5 + 10", answer: 30, options: [30, 10, 230, 20], steps: "පළමුව ගුණ කිරීම: 6 × 5 = 30. ඉන්පසු: 50 - 30 + 10 = 20 + 10 = 30" },
+            { expr: "14 + 24 ÷ 6 - 3", answer: 15, options: [15, 19, 3, 12], steps: "පළමුව බෙදීම: 24 ÷ 6 = 4. ඉන්පසු: 14 + 4 - 3 = 18 - 3 = 15" },
+            { expr: "9 × 4 - 8 × 2", answer: 20, options: [20, 56, 24, 16], steps: "පළමුව ගුණ කිරීම්: 9 × 4 = 36 , 8 × 2 = 16. ඉන්පසු: 36 - 16 = 20" },
+            { expr: "36 ÷ 6 + 4 × 5", answer: 26, options: [26, 50, 22, 30], steps: "පළමුව බෙදීම සහ ගුණ කිරීම: 36 ÷ 6 = 6 , 4 × 5 = 20. ඉන්පසු: 6 + 20 = 26" },
+            { expr: "100 - 20 × 3 + 15", answer: 55, options: [55, 255, 25, 45], steps: "පළමුව ගුණ කිරීම: 20 × 3 = 60. ඉන්පසු: 100 - 60 + 15 = 40 + 15 = 55" },
+            { expr: "16 + 12 ÷ 3 × 2", answer: 24, options: [24, 18, 22, 16], steps: "පළමුව බෙදීම: 12 ÷ 3 = 4. ඉන්පසු: 4 × 2 = 8. අවසානයේ: 16 + 8 = 24" },
+            { expr: "7 × 5 - 15 ÷ 3", answer: 30, options: [30, 6, 40, 25], steps: "පළමුව ගුණ කිරීම සහ බෙදීම: 7 × 5 = 35 , 15 ÷ 3 = 5. ඉන්පසු: 35 - 5 = 30" },
+            { expr: "45 ÷ 9 × 4 - 8", answer: 12, options: [12, 20, 8, 16], steps: "වමේ සිට දකුණට: 45 ÷ 9 = 5 , 5 × 4 = 20. ඉන්පසු: 20 - 8 = 12" },
+            { expr: "22 - 3 × 4 + 9", answer: 19, options: [19, 85, 1, 25], steps: "පළමුව ගුණ කිරීම: 3 × 4 = 12. ඉන්පසු: 22 - 12 + 9 = 10 + 9 = 19" },
+            { expr: "32 ÷ 8 + 7 × 3", answer: 25, options: [25, 33, 21, 28], steps: "පළමුව බෙදීම සහ ගුණ කිරීම: 32 ÷ 8 = 4 , 7 × 3 = 21. ඉන්පසු: 4 + 21 = 25" },
+            { expr: "60 - 40 ÷ 5 × 2", answer: 44, options: [44, 56, 8, 48], steps: "පළමුව බෙදීම: 40 ÷ 5 = 8. ඉන්පසු: 8 × 2 = 16. අවසානයේ: 60 - 16 = 44" },
+            { expr: "5 × 6 + 18 ÷ 3 - 4", answer: 32, options: [32, 12, 36, 28], steps: "පළමුව ගුණ කිරීම සහ බෙදීම: 5 × 6 = 30 , 18 ÷ 3 = 6. ඉන්පසු: 30 + 6 - 4 = 32" }
+        ];
+
+        // Default SVG placeholders
+        const defaultBannerSvg = document.getElementById('banner-image-container').innerHTML;
+        const defaultAvatarSvg = `<svg class="w-full h-full text-amber-300 p-1.5" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="36" r="18" fill="currentColor"/><path d="M20 84C20 67.4315 33.4315 54 50 54C66.5685 54 80 67.4315 80 84" fill="currentColor"/></svg>`;
+
+        // Quiz State
+        let currentIndex = 0;
+        let score = 0;
+        let studentName = "";
+        let soundEnabled = true;
+        let audioCtx = null;
+        let whatsappMessageText = "";
+
+        // Apply Saved Image to Banner & Teacher Avatar Slots
+        function applySavedImage(dataUrl) {
+            const bannerContainer = document.getElementById('banner-image-container');
+            const resetBtn = document.getElementById('reset-banner-btn');
+
+            if (dataUrl) {
+                bannerContainer.innerHTML = `<img src="${dataUrl}" alt="අමිල සම්පත් - හොඳම ගණිතය පන්තිය" class="w-full h-auto max-h-[300px] object-contain bg-amber-50">`;
+                document.querySelectorAll('.teacher-avatar-slot').forEach(slot => {
+                    slot.innerHTML = `<img src="${dataUrl}" alt="අමිල සම්පත්" class="w-full h-full object-cover">`;
+                });
+                resetBtn.classList.remove('hidden');
+            } else {
+                bannerContainer.innerHTML = defaultBannerSvg;
+                document.querySelectorAll('.teacher-avatar-slot').forEach(slot => {
+                    slot.innerHTML = defaultAvatarSvg;
+                });
+                resetBtn.classList.add('hidden');
+            }
+        }
+
+        // Load permanently saved image on page load
+        try {
+            const savedImg = localStorage.getItem(STORAGE_KEY);
+            if (savedImg) applySavedImage(savedImg);
+        } catch (err) {
+            // Ignore storage errors if blocked in sandbox
+        }
+
+        // Upload & Save Banner Image Permanently to localStorage
+        document.getElementById('banner-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const dataUrl = ev.target.result;
+                applySavedImage(dataUrl);
+                try {
+                    localStorage.setItem(STORAGE_KEY, dataUrl);
+                    showToast("ඡායාරූපය ස්ථිරවම සුරකින ලදී! (Saved Permanently)");
+                } catch (err) {
+                    showToast("ඡායාරූපය පෙන්වයි (ගබඩා ඉඩ සීමිතයි).");
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Reset Banner Image
+        document.getElementById('reset-banner-btn').addEventListener('click', () => {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {}
+            applySavedImage(null);
+            showToast("පෙරනිමි බැනර් රූපයට මාරු කරන ලදී.");
+        });
+
+        // Web Audio API Sound Effects
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, type, duration, delay = 0) {
+            if (!soundEnabled || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        function playCorrectSound() {
+            initAudio();
+            playTone(523.25, 'sine', 0.14, 0);
+            playTone(659.25, 'sine', 0.14, 0.1);
+            playTone(783.99, 'sine', 0.3, 0.2);
+        }
+
+        function playWrongSound() {
+            initAudio();
+            playTone(280, 'triangle', 0.2, 0);
+            playTone(210, 'triangle', 0.35, 0.18);
+        }
+
+        function playFanfareSound() {
+            initAudio();
+            playTone(523.25, 'triangle', 0.18, 0);
+            playTone(659.25, 'triangle', 0.18, 0.14);
+            playTone(783.99, 'triangle', 0.18, 0.28);
+            playTone(1046.50, 'triangle', 0.55, 0.42);
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // Sound Toggle
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = soundEnabled ? 'ශබ්දය ON' : 'ශබ්දය OFF';
+            showToast(soundEnabled ? "ශබ්දය සක්‍රීය කළා" : "ශබ්දය අක්‍රීය කළා");
+        });
+
+        // Start Quiz
+        document.getElementById('start-btn').addEventListener('click', () => {
+            const input = document.getElementById('student-name');
+            const name = input.value.trim();
+            if (!name) {
+                document.getElementById('name-error').classList.remove('hidden');
+                input.focus();
+                return;
+            }
+            document.getElementById('name-error').classList.add('hidden');
+            studentName = name;
+            currentIndex = 0;
+            score = 0;
+            initAudio();
+
+            document.getElementById('quiz-student-name').textContent = studentName;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            loadQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function shuffleArray(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function loadQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById('q-counter').textContent = `${currentIndex + 1} / ${questions.length}`;
+            document.getElementById('live-score').textContent = score;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+            document.getElementById('question-expr').textContent = q.expr;
+
+            document.getElementById('wrong-feedback-box').classList.add('hidden');
+            document.getElementById('correct-feedback-box').classList.add('hidden');
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.add('hidden');
+            nextBtn.textContent = (currentIndex === questions.length - 1) ? "ප්‍රතිඵල සහ රන්වන් සහතිකය ලබාගන්න 🏆" : "ඊළඟ ප්‍රශ්නය ➡️";
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            shuffleArray(q.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = opt;
+                btn.className = "mcq-btn py-4 sm:py-5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-950 font-extrabold text-xl sm:text-2xl cursor-pointer";
+                btn.addEventListener('click', () => handleAnswer(opt, btn, q));
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedValue, clickedBtn, q) {
+            const allButtons = document.querySelectorAll('#options-grid button');
+            allButtons.forEach(b => b.disabled = true);
+
+            if (selectedValue === q.answer) {
+                score += 5;
+                document.getElementById('live-score').textContent = score;
+                clickedBtn.className = "py-4 sm:py-5 rounded-2xl bg-emerald-500 border-2 border-emerald-700 text-white font-extrabold text-xl sm:text-2xl shadow-lg";
+                document.getElementById('correct-feedback-box').classList.remove('hidden');
+                playCorrectSound();
+            } else {
+                clickedBtn.className = "py-4 sm:py-5 rounded-2xl bg-rose-500 border-2 border-rose-700 text-white font-extrabold text-xl sm:text-2xl shadow-lg";
+                allButtons.forEach(b => {
+                    if (parseInt(b.textContent, 10) === q.answer) {
+                        b.className = "py-4 sm:py-5 rounded-2xl bg-emerald-500 border-2 border-emerald-700 text-white font-extrabold text-xl sm:text-2xl shadow-lg";
+                    }
+                });
+                document.getElementById('explanation-steps').textContent = q.steps;
+                document.getElementById('explanation-correct').textContent = q.answer;
+                document.getElementById('wrong-feedback-box').classList.remove('hidden');
+                playWrongSound();
+            }
+
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            const pct = score;
+            let grade = 'D';
+            if (pct >= 75) grade = 'A';
+            else if (pct >= 65) grade = 'B';
+            else if (pct >= 50) grade = 'C';
+
+            document.getElementById('cert-name').textContent = studentName;
+            document.getElementById('cert-score').textContent = `${score} / 100`;
+            document.getElementById('cert-pct').textContent = `${pct}%`;
+            document.getElementById('cert-grade').textContent = grade;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('si-LK', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            whatsappMessageText = "ආයුබෝවන් අමිල සම්පත් ගුරුතුමනි! 🙏\n\n" +
+                "*හොඳම ගණිතය පන්තිය - 7 ශ්‍රේණිය (BODMAS) ප්‍රතිඵල*\n\n" +
+                "👤 ශිෂ්‍යයාගේ නම: " + studentName + "\n" +
+                "🏆 මුළු ලකුණු: " + score + " / 100\n" +
+                "📊 ප්‍රතිශතය: " + pct + "%\n" +
+                "⭐ සාමාර්ථය: " + grade;
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            playFanfareSound();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Open WhatsApp via JS
+        document.getElementById('whatsapp-btn').addEventListener('click', () => {
+            const waUrl = "https://wa.me/94718381690?text=" + encodeURIComponent(whatsappMessageText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Copy Message (using execCommand for iframe compatibility)
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            const ta = document.createElement('textarea');
+            ta.value = whatsappMessageText;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast("ප්‍රතිඵල පණිවිඩය පිටපත් කරන ලදී!");
+            } catch (err) {
+                showToast("පිටපත් කිරීමට නොහැකි විය.");
+            }
+            document.body.removeChild(ta);
+        });
+
+        // Print Certificate
+        document.getElementById('print-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Retry Quiz
+        document.getElementById('retry-btn').addEventListener('click', () => {
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            loadQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
+```
